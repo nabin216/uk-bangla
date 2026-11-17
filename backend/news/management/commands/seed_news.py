@@ -11,20 +11,21 @@ from news.models import (
     Poll, PollOption, Section, SiteSettings, SocialLink, TickerItem, TrendingTag,
 )
 
-# (name_en, name_bn, sort_order, show_in_nav)
+# (slug, name_en, name_bn, sort_order, show_in_nav)
 SECTIONS = [
-    ("UK / Bangladesh", "যুক্তরাজ্য-বাংলাদেশ", 0, False),
-    ("UK", "যুক্তরাজ্য", 1, True),
-    ("Bangladesh", "বাংলাদেশ", 2, True),
-    ("World", "বিশ্ব", 3, True),
-    ("Business", "বাণিজ্য", 4, True),
-    ("Culture", "সংস্কৃতি", 5, True),
-    ("Opinion", "মতামত", 6, True),
-    ("Politics", "রাজনীতি", 7, False),
-    ("Sports", "খেলাধুলা", 8, False),
-    ("Lifestyle", "জীবনযাপন", 9, False),
-    ("Environment", "পরিবেশ", 10, False),
-    ("Infrastructure", "অবকাঠামো", 11, False),
+    ("uk-bangladesh", "Expat Success", "প্রবাসীর সফলতা", 0, False),
+    ("uk", "UK", "যুক্তরাজ্য", 1, True),
+    ("bangladesh", "Bangladesh", "বাংলাদেশ", 2, True),
+    ("world", "World", "বিশ্ব", 3, True),
+    ("business", "Business", "বাণিজ্য", 4, True),
+    ("culture", "Culture", "সংস্কৃতি", 5, True),
+    ("opinion", "Opinion", "মতামত", 6, True),
+    ("politics", "Politics", "রাজনীতি", 7, False),
+    ("sports", "Sports", "খেলাধুলা", 8, False),
+    ("lifestyle", "Lifestyle", "জীবনযাপন", 9, False),
+    ("environment", "Environment", "পরিবেশ", 10, False),
+    ("infrastructure", "Travel", "ভ্রমণ", 11, False),
+    ("religion", "Religion", "ধর্ম", 12, False),
 ]
 
 AUTHORS = [
@@ -319,9 +320,9 @@ class Command(BaseCommand):
         newest_story_date = max(item["date"] for item in STORIES)
         seed_now = datetime.now(timezone.utc)
 
-        for name_en, name_bn, sort, in_nav in SECTIONS:
+        for slug, name_en, name_bn, sort, in_nav in SECTIONS:
             Section.objects.update_or_create(
-                slug=slugify(name_en),
+                slug=slug,
                 defaults={"name_en": name_en, "name_bn": name_bn, "sort_order": sort, "show_in_nav": in_nav},
             )
 
