@@ -297,6 +297,20 @@ class ArticlePage(Page):
         return self.image_url or None
 
     @property
+    def share_image_url(self):
+        """Link-preview image (og:image): a 1200x630 JPEG.
+
+        WhatsApp drops preview images over roughly 600 KB, and an uploaded PNG at
+        width-1200 easily runs to 800 KB+, so shares showed no picture.
+        """
+        if self.image:
+            try:
+                return self.image.get_rendition("fill-1200x630|format-jpeg|jpegquality-80").url
+            except Exception:
+                return self.api_image_url
+        return self.image_url or None
+
+    @property
     def read_minutes(self):
         words = len(re.sub(r"<[^>]+>", " ", self.body_en or self.body_bn or "").split())
         return max(3, round(words / 200)) if words else 3

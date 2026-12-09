@@ -78,6 +78,7 @@ def article_json(article):
         },
         "date": article.first_published_at.isoformat() if article.first_published_at else None,
         "image": article.api_image_url,
+        "share_image": article.share_image_url,
         "image_caption": {"en": article.image_caption_en, "bn": article.image_caption_bn},
         "image_credit": article.image_credit,
         "source_url": article.source_url,
