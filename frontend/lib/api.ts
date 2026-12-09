@@ -16,6 +16,7 @@ type ApiArticle = {
   author: { name?: string; name_en?: string; name_bn?: string; role?: Dual; bio?: Dual };
   date?: string;
   image?: string | null;
+  share_image?: string | null;   // article detail only
   image_caption?: Dual;
   image_credit?: string;
   source_url?: string;
@@ -54,8 +55,10 @@ export const decodeSlug = (raw: string): string => {
 };
 const toApiSlug = (slug: string) => encodeURIComponent(decodeSlug(slug));
 
+const absolute = (url?: string | null) => (url && url.startsWith("/") ? `${API_URL}${url}` : url || undefined);
+
 export function toStory(article: ApiArticle): Story {
-  const image = article.image && article.image.startsWith("/") ? `${API_URL}${article.image}` : article.image;
+  const image = absolute(article.image);
   const authorName = article.author?.name || article.author?.name_en || "UK Bangla Guardian";
   const body = {
     en: article.body?.en || article.body?.bn || article.excerpt?.en || article.excerpt?.bn || "",
@@ -78,6 +81,7 @@ export function toStory(article: ApiArticle): Story {
     date: article.date ? new Date(article.date).toLocaleDateString("en-GB") : "",
     publishedAt: article.date || undefined,
     image: image || "/uk-bangla-guardian-logo-1.png",
+    shareImage: absolute(article.share_image),
     imageCaption: dual(article.image_caption),
     imageCredit: article.image_credit || "",
     sourceUrl: article.source_url,

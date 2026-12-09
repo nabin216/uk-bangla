@@ -9,7 +9,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     const story = await fetchStory(slug);
     const title = story.title.en || story.title.bn;
     const description = story.synopsis.en || story.synopsis.bn || undefined;
-    const images = story.image ? [story.image] : undefined;
+    // shareImage is a small JPEG; WhatsApp silently drops previews over ~600 KB.
+    const shareImage = story.shareImage || story.image;
+    const images = shareImage ? [shareImage] : undefined;
     return {
       title,
       description,

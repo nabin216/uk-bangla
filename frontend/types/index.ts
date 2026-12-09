@@ -13,6 +13,7 @@ export type Story = {
   date: string;
   publishedAt?: string;      // ISO timestamp, for "x minutes ago" labels
   image: string;
+  shareImage?: string;       // small JPEG for link previews (og:image)
   imageCaption?: LocalizedText;
   imageCredit?: string;
   sourceUrl?: string;
